@@ -14,7 +14,15 @@ type Query {
   users: [User!]!
 }
 
+type Status {
+  code: String!
+  id: ID!
+}
+
 type User {
   id: ID!
   name: String!
+
+  """DTO Description"""
+  status: Status
 }

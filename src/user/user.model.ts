@@ -1,4 +1,5 @@
-import { Field, ID, ObjectType } from '@nestjs/graphql';
+import { Extensions, Field, ID, ObjectType } from '@nestjs/graphql';
+import { Status } from './status.model';
 
 @ObjectType()
 export class User {
@@ -7,4 +8,8 @@ export class User {
 
   @Field()
   name: string;
+
+  @Extensions({ isPublic: true })
+  @Field(() => Status, { nullable: true, description: 'DTO Description' })
+  status?: Status;
 }
