@@ -25,9 +25,8 @@ export class UserResolver {
     return this.userService.create(createUserInput);
   }
 
-  @ResolveField(() => Status, {
+  @ResolveField('status', undefined, {
     nullable: true,
-    name: 'status',
     description: 'Resolve Field Description',
   })
   getStatus(@Parent() user: User): Status {
